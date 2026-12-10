@@ -1,33 +1,30 @@
-# hymt 浏览器扩展
+# hymt Browser Extension
 
-Firefox 140+ 划词翻译扩展。安装后需要启动并配置本机的 OpenAI 兼容翻译后端，例如 [hymt2-podman](https://github.com/Yunus4832/hymt2-podman)。浏览器中无需安装 hymt CLI。
+[简体中文](README.zh-CN.md)
 
-## Firefox 临时安装
+Translate selected text in Firefox 140 or later with a local Hy-MT2 service. Install and configure a local OpenAI-compatible backend such as [hymt2-podman](https://github.com/Yunus4832/hymt2-podman) before translating. The extension does not require the hymt CLI.
 
-1. 打开 `about:debugging#/runtime/this-firefox`。
-2. 点击「临时载入附加组件」，选择项目中的 `manifest.json`。
-3. 在普通网页选中文字，从扩展菜单打开 hymt，点击「读取选区」和「翻译」。
+## Temporary Installation
 
-临时安装会在 Firefox 重启后移除。
+1. Open `about:debugging#/runtime/this-firefox`.
+2. Click **Load Temporary Add-on** and select `manifest.json`.
+3. Refresh a webpage, select text, and click the English-to-Chinese or Chinese-to-English icon next to the selection. Use the copy icon to copy the result.
 
-划词气泡需要 Firefox 授予普通网页访问权限。如果从旧版本重新载入后，
-新站点的工具栏图标仍出现绿点，打开 hymt 弹窗，点击「在所有网页启用划词」，
-确认授权后刷新已打开的网页。也可以在 Firefox 的附加组件管理页面检查 hymt
-的站点访问权限。Firefox 内部页面和受限站点无法加载划词脚本。
+Firefox removes temporary add-ons when it restarts. The selection bubble needs permission to run on regular webpages. If it does not appear on new sites, open the toolbar popup, grant access to all sites, and refresh the page. Firefox internal pages and restricted sites do not support the bubble.
 
-在普通网页划选文字后，选区附近会出现「英 → 中」和「中 → 英」按钮。点击后才会把选中的文字发给本地服务，译文显示在同一个气泡里。气泡和工具栏弹窗默认跟随系统亮暗主题。右键菜单仍可使用，其他目标语言可在工具栏弹窗中选择。重新载入扩展后，刷新已打开的网页以启用气泡。
+The extension sends selected text to the local service only when you request a translation. The toolbar popup also supports pasted text and other target languages. The bubble and popup follow the system theme by default.
 
-## 签名与长期安装
+## Signing and Persistent Installation
 
-在项目根目录打包：
+Package the extension from the project root.
 
 ```sh
 mkdir -p dist
 zip -FS dist/hymt-firefox.zip manifest.json background.js popup.css popup.html popup.js selection.js translate.js
 ```
 
-在 [Mozilla 开发者中心](https://addons.mozilla.org/developers/) 选择自行分发并上传 ZIP。签名后，在 Firefox 的 `about:addons` 中选择「从文件安装附加组件」，安装下载的 XPI。提交更新时保留扩展 ID 并提高版本号。
+Upload the ZIP to the [Mozilla Developer Hub](https://addons.mozilla.org/developers/) using the self-distribution option. Once signed, open `about:addons` and choose **Install Add-on From File** to install the downloaded XPI. Keep the extension ID and increase the version number for updates.
 
-## 服务设置
+## Service Settings
 
-服务默认地址为 `http://127.0.0.1:8000/v1`。端口、模型名称和 API 密钥可以在「服务设置」中调整。设置保存在当前浏览器配置中。扩展仅向本机回环地址发送翻译请求。翻译时请保持弹窗打开。
+The default API address is `http://127.0.0.1:8000/v1`. Open the service settings in the toolbar popup to change the port, model name, or API key. Settings are stored in your browser profile. Translation requests go only to loopback addresses. Keep the toolbar popup open while translating from it.
