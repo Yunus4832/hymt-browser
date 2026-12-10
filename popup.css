@@ -1,0 +1,31 @@
+* { box-sizing: border-box; }
+:root { color-scheme: light dark; }
+html { min-width: 360px; }
+body { width: 360px; margin: 0; padding: 14px; color: #202826; background: #f7f9f8; font: 14px system-ui, sans-serif; }
+h1 { margin: 0; font-size: 20px; }
+.toolbar { justify-content: space-between; margin: 0 0 14px; }
+#theme { display: flex; gap: 2px; padding: 2px; border: 1px solid #a5b3ad; border-radius: 6px; }
+#theme button { width: 29px; height: 29px; display: grid; place-items: center; border: 0; padding: 0; background: transparent; }
+#theme button[aria-pressed="true"], #theme button:hover { background: #cce8df; color: #104538; }
+#theme svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+h1 span { font-size: 13px; font-weight: normal; color: #475953; }
+.row { display: flex; align-items: center; gap: 8px; margin: 8px 0; }
+.row label { margin-right: auto; }
+textarea, input, select, button { font: inherit; border: 1px solid #a5b3ad; border-radius: 5px; padding: 6px 8px; background: white; color: inherit; }
+textarea, input { width: 100%; }
+textarea { display: block; resize: vertical; padding: 9px; line-height: 1.45; }
+button, summary { cursor: pointer; }
+button:disabled { opacity: .55; cursor: default; }
+#translate { background: #176653; color: white; }
+#status { min-height: 1em; margin: 8px 0; overflow-wrap: anywhere; }
+#settings label { display: block; margin: 8px 0; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --dark-bg: #202624; --dark-fg: #e5ebe8; --dark-field: #2b3431; --dark-border: #596962; --muted: #adbdb7; }
+}
+:root[data-theme="dark"] { color-scheme: dark; --dark-bg: #202624; --dark-fg: #e5ebe8; --dark-field: #2b3431; --dark-border: #596962; --muted: #adbdb7; }
+:root[data-theme="light"] { color-scheme: light; }
+body { background: var(--dark-bg, #f7f9f8); color: var(--dark-fg, #202826); }
+h1 span { color: var(--muted, #475953); }
+textarea, input, select, button { background: var(--dark-field, white); border-color: var(--dark-border, #a5b3ad); }
+#output { background: var(--dark-bg, #edf4f1); }
+#theme { border-color: var(--dark-border, #a5b3ad); }
