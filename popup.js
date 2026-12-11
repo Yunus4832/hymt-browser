@@ -77,6 +77,8 @@ get('settings').onsubmit = async event => {
   try {
     apiURL(next.endpoint);
     if (!next.model) throw new Error('请填写模型名称。');
+    if (next.endpoint !== config.endpoint &&
+        !confirm('将原文发送到 ' + new URL(next.endpoint).origin + ' 进行翻译？')) return;
     await extension.storage.local.set(next);
     config = next;
     status('设置已保存。');
